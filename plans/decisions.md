@@ -56,6 +56,23 @@ Online recognition removes CPU/model-distribution uncertainty from the first imp
 Local recognition can later use the same application event contract without also moving
 the editing model onto the CPU.
 
+### Provider review, 2026-12-15
+
+Keep `nova-3` with `language=en`. Deepgram deployed its
+[December 9 English streaming update](https://developers.deepgram.com/changelog/2026/12/9)
+automatically. The [v1 streaming API](https://developers.deepgram.com/reference/speech-to-text/listen-streaming)
+also supports changing keyterms midstream with `Configure`. Batscribe takes a settings
+snapshot per recording, so sending keyterms on connection still fits the editor.
+For [spoken punctuation](https://developers.deepgram.com/docs/dictation), enable Punctuation
+and enter `dictation=true` in Recognition → Extra provider options. Keep this opt-in so
+speaking about a comma can still produce the word “comma”.
+
+Keep `gpt-6-luna` with reasoning set to `none` for frequent, bounded edits.
+[OpenAI’s model guide](https://developers.openai.com/api/docs/models) still recommends
+Luna for cost-sensitive, high-volume tasks. [Luna](https://developers.openai.com/api/docs/models/gpt-6-luna)
+supports Structured Outputs and `low` reasoning, but does not accept `minimal`.
+Compare correction quality and latency on replay data before switching to a larger model.
+
 ## Complete structured history and optional audio
 
 SQLite history exists for development, debugging, and troubleshooting. It should explain

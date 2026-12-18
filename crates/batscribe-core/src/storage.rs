@@ -922,11 +922,7 @@ fn json_rows(
     stmt: &mut rusqlite::Statement<'_>,
     params: impl rusqlite::Params,
 ) -> rusqlite::Result<Vec<Value>> {
-    let names: Vec<String> = stmt
-        .column_names()
-        .iter()
-        .map(|s| (*s).to_owned())
-        .collect();
+    let names: Vec<String> = stmt.column_names().map(str::to_owned).collect();
     let rows = stmt.query_map(params, |row| {
         let mut obj = serde_json::Map::new();
         for (i, name) in names.iter().enumerate() {
